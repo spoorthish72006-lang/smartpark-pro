@@ -1,0 +1,9 @@
+
+{
+  "name": "SmartPark Pro",
+  "description": "A high-end real-time smart parking solution featuring live session tracking, digital gate entry, and AI-powered parking assistance.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}
