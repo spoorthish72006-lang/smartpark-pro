@@ -72,6 +72,8 @@ const App: React.FC = () => {
           }));
         }, (err) => {
           console.warn("Location permission denied. Using default coordinates.", err);
+          // Fallback to New Delhi coordinates to prevent infinite loading
+          setCurrentUserLocation({ lat: 28.6139, lng: 77.2090 });
         }, { enableHighAccuracy: true });
       }
     };

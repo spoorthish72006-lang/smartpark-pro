@@ -21,6 +21,7 @@ const MapExplorer: React.FC<MapExplorerProps> = ({ spots, activeBooking, userLoc
   const [isLocating, setIsLocating] = useState(false);
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
   const [showGuide, setShowGuide] = useState(false);
+  const [showCard, setShowCard] = useState(true);
 
   const [mapInstance, setMapInstance] = useState<any>(null);
   const [routeLayer, setRouteLayer] = useState<any>(null);
@@ -78,6 +79,7 @@ const MapExplorer: React.FC<MapExplorerProps> = ({ spots, activeBooking, userLoc
       }
     } else {
       setActiveSpotId('');
+      setShowCard(false);
     }
   }, [filteredSpots, activeSpotId]);
 
@@ -201,6 +203,7 @@ const MapExplorer: React.FC<MapExplorerProps> = ({ spots, activeBooking, userLoc
   const handleExternalNavigation = (lat: number, lng: number) => {
     handleInternalNavigation(lat, lng);
     setShowGuide(false);
+    setShowCard(false);
   };
 
   const centerOnAsset = () => {
@@ -322,7 +325,10 @@ const MapExplorer: React.FC<MapExplorerProps> = ({ spots, activeBooking, userLoc
             return (
               <button
                 key={spot.id}
-                onClick={() => setActiveSpotId(spot.id)}
+                onClick={() => {
+                  setActiveSpotId(spot.id);
+                  setShowCard(true);
+                }}
                 style={{ top: pos.top, left: pos.left }}
                 className={`absolute pointer-events-auto transition-all duration-500 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group ${isActive ? 'z-40 scale-125' : 'z-30 scale-100'}`}
               >
@@ -448,7 +454,7 @@ const MapExplorer: React.FC<MapExplorerProps> = ({ spots, activeBooking, userLoc
             </button>
           </div>
         ) : (
-          activeSpot && (
+          showCard && activeSpot && (
             <div className="bg-slate-900/90 ios-blur border border-white/10 rounded-[2.5rem] p-6 shadow-2xl animate-in slide-in-from-bottom-8 duration-500">
               <div className="flex gap-5 mb-6">
                 <img src={activeSpot.image} className="w-24 h-24 rounded-3xl object-cover shadow-2xl border-2 border-white/10" alt={activeSpot.name} />
